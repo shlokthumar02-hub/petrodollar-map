@@ -1,6 +1,7 @@
 import os
 from fredapi import Fred
 import pandas as pd
+import numpy as np
 from dash import Dash, dcc, html
 import plotly.graph_objects as go
 
