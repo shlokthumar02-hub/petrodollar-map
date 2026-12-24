@@ -17,7 +17,7 @@ def load_and_plot_data():
         fred = Fred(api_key=api_key)
         oil_data = fred.get_series('DCOILWTICO')
         
-        if oil_data is None or len(oil_data) == 0:  # ✅ Correct way to check
+        if oil_data is None or len(oil_data) == 0:  
             raise ValueError("No data returned from FRED.")
             
         oil_df = pd.DataFrame(oil_data, columns=['Oil_Price'])
@@ -30,7 +30,8 @@ def load_and_plot_data():
 
     # 3. Load and process GPR Data
     try:
-        gpr_df = pd.read_csv('gpr.csv')
+        gpr_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'gpr.csv')
+        gpr_df = pd.read_csv(gpr_path)
         
         if 'month' not in gpr_df.columns:
             raise ValueError("CSV file must have a 'month' column.")
@@ -78,6 +79,9 @@ def load_and_plot_data():
 
     plt.title('WTI Oil Price vs Geopolitical Risk Index (1985-2026)')
     fig.tight_layout()
+    output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'oil_vs_gpr.png')
+    fig.savefig(output_path, dpi=150, bbox_inches='tight')
+    print(f"Chart saved to: {output_path}")
     plt.show()
 
 if __name__ == "__main__":
