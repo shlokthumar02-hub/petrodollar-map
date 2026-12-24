@@ -109,7 +109,7 @@ You need to have Python installed. You also need these libraries:
 pip install fredapi pandas matplotlib python-dotenv
 ```
 
-### 2. Setup your Secret Key
+### 2. Setup your Key
 Create a file named `.env` in the same folder as `main.py`. Inside it, write:
 ```
 FRED_API_KEY=your_actual_api_key_here

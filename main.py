@@ -17,7 +17,7 @@ def load_and_plot_data():
         fred = Fred(api_key=api_key)
         oil_data = fred.get_series('DCOILWTICO')
         
-        if oil_data is None or len(oil_data) == 0:  
+        if oil_data is None or len(oil_data) == 0:  # ✅ Correct way to check
             raise ValueError("No data returned from FRED.")
             
         oil_df = pd.DataFrame(oil_data, columns=['Oil_Price'])
@@ -40,7 +40,7 @@ def load_and_plot_data():
         gpr_df.set_index('month', inplace=True)
 
     except FileNotFoundError:
-        print("Error: 'gpr.csv' not found in the current directory.")
+        print("Error: 'gpr.csv' not found in the project directory.")
         raise
     except Exception as e:
         print(f"Error processing GPR Data: {e}")
